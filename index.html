@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAFUFU: Latent Acoustic Features for Ultra-Fast Utterance Restoration</title>
+    <meta name="description" content="Showcase page for LAFUFU - A novel approach to lightweight speech restoration">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    LAFUFU: Latent Acoustic Features for Ultra-Fast Utterance Restoration
+                </h1>
+
+                <!-- Abstract in Hero -->
+                <div class="hero-abstract">
+                    <p class="hero-abstract-text">
+                        Utterance restoration is an automated voice processing task where the goal is to recreate high-fidelity speech from the imperfect original recordings, affected by the presence of diverse distortions. In recent years, generative diffusion models have been shown to be remarkably effective in this domain, demonstrating leading performance on various benchmarks. However, their computational demands render them impractical when utilised in edge devices or in real-time scenarios. In this paper we introduce LAFUFU — a novel approach to the utterance restoration problem leveraging the latent-space acoustic representations. Rather than working directly with raw audio inputs, our method operates on compact, information-dense features extracted using a dedicated pretrained encoder network. By doing so, we are able to achieve multifold improvements in model inference speed without compromising the output integrity. We also show that, given an equivalent time constraints, LAFUFU is capable of producing higher-quality restored utterances than the classical non-latent alternatives, as evidenced by its competitive performance on the EARS-WHAM and EARS-Reverb frontier benchmarks. Those results highlight representation learning as a key enabler for unlocking generative diffusion potential in audio applications, suggesting further progress is achievable via this research avenue.
+                    </p>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Compact Authors in Right Column -->
+                <div class="hero-authors-compact">
+                    <div class="hero-authors-grid-compact">
+                        <div class="hero-author-compact">
+                            <div class="author-avatar">
+                                <img src="data/persons/lazarz.png" alt="Radosław Łazarz" width="32" height="32">
+                            </div>
+                            <div>
+                                <h4>Radosław Łazarz</h4>
+                                <p>Samsung R&D Poland</p>
+                                <p>AGH University</p>
+                            </div>
+                        </div>
+                        <div class="hero-author-compact">
+                            <div class="author-avatar">
+                                <img src="data/persons/wosik.png" alt="Mateusz Wosik" width="32" height="32">
+                            </div>
+                            <div>
+                                <h4>Mateusz Wosik</h4>
+                                <p>Samsung R&D Poland</p>
+                            </div>
+                        </div>
+                        <div class="hero-author-compact">
+                            <div class="author-avatar">
+                                <img src="data/persons/pudo.png" alt="Mikołaj Pudo" width="32" height="32">
+                            </div>
+                            <div>
+                                <h4>Mikołaj Pudo</h4>
+                                <p>Samsung R&D Poland</p>
+                            </div>
+                        </div>
+                        <div class="hero-author-compact">
+                            <div class="author-avatar">
+                                <img src="data/persons/krywalska.png" alt="Urszula Krywalska" width="32" height="32">
+                            </div>
+                            <div>
+                                <h4>Urszula Krywalska</h4>
+                                <p>Samsung R&D Poland</p>
+                            </div>
+                        </div>
+                        <div class="hero-author-compact">
+                            <div class="author-avatar">
+                                <img src="data/persons/cieslak.png" alt="Adam Cieślak" width="32" height="32">
+                            </div>
+                            <div>
+                                <h4>Adam Cieślak</h4>
+                                <p>Samsung R&D Poland</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons above plot -->
+                <div class="hero-actions">
+                    <a href="#demo" class="btn btn-primary">Hear Examples</a>
+                    <a href="#resources" class="btn btn-secondary">Access resources</a>
+                </div>
+
+                <div class="plot-animation">
+                    <picture>
+                        <source
+                            media="(min-width: 768px)"
+                            srcset="data/diagrams/reverb_estoi-2400.png 2x, data/diagrams/reverb_estoi-1200.png 1x">
+                        <img
+                            src="data/diagrams/reverb_estoi-1200.png"
+                            alt="Reverb ESTOI comparison plot showing LAFUFU performance against other methods"
+                            class="hero-plot"
+                            loading="eager"
+                            decoding="async">
+                    </picture>
+                    <div class="plot-caption">
+                        Reverb ESTOI performance comparison
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">Audio Examples</h2>
+            <p class="section-subtitle">Listen to LAFUFU's speech restoration results across different speakers and distortion types</p>
+
+            <div class="demo-container">
+                <!-- EARS-Reverb Section -->
+                <div class="dataset-section" id="ears-reverb-section">
+                    <div class="dataset-header" data-dataset="EARS-Reverb">
+                    <h3 class="dataset-title">
+                        <span class="collapse-icon">▶️</span>
+                        EARS-Reverb
+                    </h3>
+                        <p class="dataset-description">Speech restoration examples with reverberation distortion</p>
+                    </div>
+
+                    <div class="dataset-content" id="ears-reverb-content">
+                        <!-- Speaker sections will be dynamically generated here -->
+                    </div>
+                </div>
+
+                <!-- EARS-WHAM Section -->
+                <div class="dataset-section" id="ears-wham-section">
+                    <div class="dataset-header" data-dataset="EARS-WHAM">
+                    <h3 class="dataset-title">
+                        <span class="collapse-icon">▶️</span>
+                        EARS-WHAM
+                    </h3>
+                        <p class="dataset-description">Speech restoration examples with background noise distortion</p>
+                    </div>
+
+                    <div class="dataset-content" id="ears-wham-content">
+                        <!-- Speaker sections will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="container">
+            <h2 class="section-title">Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📄</div>
+                    <h3>Paper</h3>
+                    <p>Read the full paper with detailed methodology and analysis</p>
+                    <div class="resource-links">
+                        <a href="data/paper/LAFUFU.pdf" class="btn btn-secondary" download>PDF Download</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <h3>Code</h3>
+                    <p>Access the complete implementation and pretrained models</p>
+                    <div class="resource-links">
+                        <a href="https://github.com/SamsungLabs/LAFUFU" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="citation-section">
+                <h3>Citation</h3>
+                <div class="citation-box">
+                    <pre><code>@article{lafufu2025,
+  title={LAFUFU: Latent Acoustic Features for Ultra-Fast Utterance Restoration},
+  author={Rados{\l}aw {\L}azarz and Mateusz Wosik and Miko{\l}aj Pudo and Urszula Krywalska and Adam Cieślak},
+  year={2025},
+  url={https://github.com/SamsungLabs/LAFUFU}
+}</code></pre>
+                    <button class="btn btn-primary" id="copy-citation">Copy Citation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LAFUFU</h4>
+                    <p>Latent Acoustic Features for Ultra-Fast Utterance Restoration</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="#demo">Examples</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Questions or collaboration inquiries?</p>
+                    <a href="mailto:r.lazarz@samsung.com" class="btn btn-secondary">Email Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Samsung R&D Institute Poland. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
